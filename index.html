@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>App LocalStorage - Login</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <section id="auth-section">
+      <div class="card" id="login-card">
+        <h2>Iniciar sesión</h2>
+        <form id="login-form" novalidate>
+          <label>Correo
+            <input type="email" id="login-email" required>
+            <small class="error" id="login-email-error"></small>
+          </label>
+          <label>Contraseña
+            <input type="password" id="login-password" required>
+            <small class="error" id="login-password-error"></small>
+          </label>
+          <div class="row">
+            <button type="submit" class="btn">Entrar</button>
+            <button type="button" class="btn ghost" id="to-register">Registrarse</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" id="register-card" hidden>
+        <h2>Registro</h2>
+        <form id="register-form" novalidate>
+          <label>Nombre completo
+            <input type="text" id="reg-name" required>
+            <small class="error" id="reg-name-error"></small>
+          </label>
+          <label>Correo
+            <input type="email" id="reg-email" required>
+            <small class="error" id="reg-email-error"></small>
+          </label>
+          <label>Contraseña
+            <input type="password" id="reg-password" required>
+            <small class="error" id="reg-password-error"></small>
+          </label>
+          <label>Confirmar contraseña
+            <input type="password" id="reg-password2" required>
+            <small class="error" id="reg-password2-error"></small>
+          </label>
+          <div class="row">
+            <button type="submit" class="btn">Registrar</button>
+            <button type="button" class="btn ghost" id="to-login">Volver</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="app-section" hidden>
+      <header class="app-header">
+        <h1 id="welcome">Bienvenido</h1>
+        <div>
+          <button id="logout" class="btn small outline">Salir</button>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="toolbar">
+          <input id="search" placeholder="Buscar por nombre o correo...">
+          <button id="show-new" class="btn small">Nuevo registro</button>
+        </div>
+
+        <div id="form-area" hidden>
+          <h3 id="form-title">Nuevo registro</h3>
+          <form id="crud-form" novalidate>
+            <input type="hidden" id="crud-id">
+            <label>Nombre
+              <input id="crud-name" required>
+              <small class="error" id="crud-name-error"></small>
+            </label>
+            <label>Correo
+              <input id="crud-email" type="email" required>
+              <small class="error" id="crud-email-error"></small>
+            </label>
+            <label>Contraseña
+              <input id="crud-password" type="password" required>
+              <small class="error" id="crud-password-error"></small>
+            </label>
+            <div class="row">
+              <button class="btn" type="submit">Guardar</button>
+              <button type="button" class="btn ghost" id="cancel-crud">Cancelar</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="table-wrap">
+          <table id="users-table">
+            <thead>
+              <tr><th>Nombre</th><th>Correo</th><th>Acciones</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">Sebastián giraldo</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
